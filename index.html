@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olimpiada Zdrowia PCK - Przygotowanie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 140px;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .tab-btn.active {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* FISZKI */
+        .flashcard-container {
+            perspective: 1000px;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* QUIZ */
+        .quiz-question {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            background: #e8f4f8;
+            border-color: #3498db;
+        }
+
+        .quiz-option.selected {
+            background: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+
+        .quiz-option.correct {
+            background: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .quiz-option.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #c0392b;
+        }
+
+        .quiz-result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .quiz-score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 15px 0;
+        }
+
+        /* WIEDZA */
+        .knowledge-section {
+            margin-bottom: 30px;
+        }
+
+        .knowledge-section h2 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .knowledge-section h3 {
+            color: #3498db;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .knowledge-section ul {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+
+        .knowledge-section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .tab-btn {
+                font-size: 0.9em;
+                padding: 12px 15px;
+            }
+
+            .flashcard-container {
+                height: 350px;
+            }
+
+            .flashcard-front, .flashcard-back {
+                font-size: 1.1em;
+                padding: 25px;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Olimpiada Zdrowia PCK</h1>
+            <p class="subtitle">Przygotowanie ekspresowe - 26 listopada 2025</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('fiszki')">📚 Fiszki</button>
+            <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+            <button class="tab-btn" onclick="showTab('wiedza')">📖 Wiedza</button>
+        </div>
+
+        <!-- FISZKI -->
+        <div id="fiszki" class="content active">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Fiszki - Kliknij aby obrócić</h2>
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="flipCard()">
+                    <div class="flashcard-front">
+                        <p id="flashcard-question">Ładowanie...</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <p id="flashcard-answer">Ładowanie...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-controls">
+                <button class="btn btn-primary" onclick="previousCard()">⬅️ Poprzednia</button>
+                <button class="btn btn-success" onclick="nextCard()">Następna ➡️</button>
+            </div>
+            <p style="text-align: center; margin-top: 20px; font-size: 1.1em;">
+                Fiszka <span id="card-number">1</span> z <span id="total-cards">30</span>
+            </p>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="content">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Quiz - Sprawdź swoją wiedzę!</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress" style="width: 0%">0%</div>
+            </div>
+            <div id="quiz-container"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" id="submit-quiz" onclick="submitQuiz()" style="font-size: 1.2em; padding: 15px 40px;">
+                    Sprawdź odpowiedzi ✓
+                </button>
+                <button class="btn btn-primary" id="restart-quiz" onclick="restartQuiz()" style="display: none; font-size: 1.2em; padding: 15px 40px;">
+                    Rozpocznij ponownie 🔄
+                </button>
+            </div>
+            <div id="quiz-result" class="quiz-result" style="display: none;"></div>
+        </div>
+
+        <!-- WIEDZA -->
+        <div id="wiedza" class="content">
+            <div class="knowledge-section">
+                <h2>🚑 Pierwsza Pomoc (PPŻ)</h2>
+                <h3>Podstawowe Podtrzymywanie Życia:</h3>
+                <ul>
+                    <li><span class="highlight">Uciskanie klatki piersiowej:</span> 5-6 cm głębokości, 100-120/min</li>
+                    <li><span class="highlight">Stosunek ucisków do oddechów:</span> 30:2</li>
+                    <li><span class="highlight">Badanie oddechu:</span> Patrz, słuchaj, czuj (max 10 sekund)</li>
+                    <li><span class="highlight">Pozycja boczna bezpieczna:</span> dla nieprzytomnych oddychających</li>
+                    <li><span class="highlight">Uraz kręgosłupa:</span> NIE przekładać od razu, najpierw udrożnić drogi oddechowe</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🍎 Żywienie i Dietetyka</h2>
+                <h3>Kluczowe pojęcia:</h3>
+                <ul>
+                    <li><span class="highlight">PRObiotyki:</span> żywe mikroorganizmy (jogurt, kefir)</li>
+                    <li><span class="highlight">PREbiotyki:</span> pokarm dla bakterii (błonnik)</li>
+                    <li><span class="highlight">SYNbiotyki:</span> probiotyki + prebiotyki</li>
+                    <li><span class="highlight">Indeks glikemiczny:</span> szybkość wzrostu cukru we krwi</li>
+                    <li><span class="highlight">Antyoksydanty:</span> ochrona przed utlenieniem LDL</li>
+                    <li><span class="highlight">β-karoten:</span> prowitamina A (marchewka, dynia)</li>
+                    <li><span class="highlight">Witamina D3:</span> cholesterol + promienie słoneczne</li>
+                    <li><span class="highlight">Napoje izotoniczne:</span> taka sama osmolalność jak płyny ustrojowe</li>
+                </ul>
+                <h3>Główne alergeny u dzieci (90%):</h3>
+                <ul>
+                    <li>Mleko krowie, jajko, orzeszki ziemne, orzechy</li>
+                </ul>
+                <h3>Zapotrzebowanie na żelazo:</h3>
+                <ul>
+                    <li>Kobiety potrzebują WIĘCEJ żelaza (miesiączka)</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🔴 Czerwony Krzyż</h2>
+                <ul>
+                    <li><span class="highlight">MKCK:</span> Międzynarodowy Komitet Czerwonego Krzyża - chroni ofiary konfliktów zbrojnych</li>
+                    <li><span class="highlight">PCK:</span> Polski Czerwony Krzyż</li>
+                    <li><span class="highlight">Hymn PCK:</span> "Nasz PCK"</li>
+                    <li><span class="highlight">Działalność:</span> pierwsza pomoc, prawo humanitarne, pomoc humanitarna</li>
+                    <li>PCK uczy międzynarodowego prawa konfliktów zbrojnych</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🦠 Choroby i Profilaktyka</h2>
+                <h3>HIV/AIDS:</h3>
+                <ul>
+                    <li><span class="highlight">Test zalecany:</span> dla osób często zmieniających partnerów seksualnych</li>
+                    <li><span class="highlight">Nie przenosi się:</span> przez nieuszkodzoną skórę, uściski, pocałunki</li>
+                    <li><span class="highlight">Krajowe Centrum ds. AIDS:</span> instytucja rządowa</li>
+                </ul>
+                <h3>WZW (Wirusowe Zapalenie Wątroby):</h3>
+                <ul>
+                    <li><span class="highlight">Typ A:</span> "choroba brudnych rąk" - droga pokarmowa</li>
+                    <li><span class="highlight">Typ B, C:</span> przez krew i kontakty seksualne</li>
+                </ul>
+                <h3>Inne:</h3>
+                <ul>
+                    <li><span class="highlight">Mikotoksyny:</span> toksyny wytwarzane przez grzyby</li>
+                    <li><span class="highlight">Dym tytoniowy:</span> ok. 40 substancji rakotwórczych</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🏃 Ćwiczenia Fizyczne</h2>
+                <ul>
+                    <li><span class="highlight">Aerobowe:</span> długie, średnie tempo (bieg, rower, pływanie) - wydolność sercowo-oddechowa</li>
+                    <li><span class="highlight">Anaerobowe:</span> krótkie, intensywne (sprint, ciężary)</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🌍 Środowisko i Zdrowie</h2>
+                <ul>
+                    <li><span class="highlight">Smog:</span> spaliny + mgła → choroby układu oddechowego</li>
+                    <li><span class="highlight">Zasoby nieodnawialne:</span> ropa, węgiel, metale, skały budowlane</li>
+                    <li><span class="highlight">Zasoby odnawialne:</span> woda, wiatr, energia geotermalna, słońce</li>
+                    <li><span class="highlight">Czynniki szkodliwe dla oczu:</span> UV, komputer, zanieczyszczenia</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>🎯 Organizacje Zdrowotne</h2>
+                <ul>
+                    <li><span class="highlight">FAO:</span> Światowa Organizacja ds. Wyżywienia i Rolnictwa</li>
+                    <li><span class="highlight">WHO:</span> Światowa Organizacja Zdrowia</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>💡 Szybkie Wskazówki</h2>
+                <ul>
+                    <li>Insulina OBNIŻA glukozę, glukagon PODWYŻSZA</li>
+                    <li>BMI u dzieci odnosi się do siatek centylowych (wiek + płci)</li>
+                    <li>Otręby owsiane obniżają cholesterol LDL (błonnik rozpuszczalny)</li>
+                    <li>Obligatoryjne wzbogacanie: witaminy A i D do margaryny</li>
+                    <li>Niedożywienie u otyłych = dużo kalorii, mało składników ("hidden hunger")</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FISZKI
+        const flashcards = [
+            {q: "Co chroni MKCK?", a: "Ofiary konfliktów zbrojnych"},
+            {q: "Tytuł hymnu PCK?", a: "Nasz PCK"},
+            {q: "Czym są napoje izotoniczne?", a: "Mają taką samą osmolalność jak płyny ustrojowe"},
+            {q: "Z czego powstaje witamina D3?", a: "Cholesterol + promienie słoneczne"},
+            {q: "Najważniejszy karotenoid?", a: "β-karoten (prowitamina A)"},
+            {q: "Co to są probiotyki?", a: "Żywe mikroorganizmy poprawiające mikroflorę jelitową"},
+            {q: "Co to FAO?", a: "Światowa Organizacja ds. Wyżywienia i Rolnictwa"},
+            {q: "Główne alergeny u dzieci?", a: "Mleko krowie, jajko, orzeszki ziemne, orzechy"},
+            {q: "Co to indeks glikemiczny?", a: "Wskaźnik wzrostu cukru we krwi po spożyciu produktu"},
+            {q: "Rola antyoksydantów?", a: "Ochrona przed utlenieniem LDL (zmiany miażdżycowe)"},
+            {q: "Przykład ćwiczenia aerobowego?", a: "Jazda na rowerze (długie, średnie tempo)"},
+            {q: "Dla kogo test HIV?", a: "Osoby często zmieniające partnerów seksualnych"},
+            {q: "Czy HIV przenosi się przez nieuszkodzoną skórę?", a: "NIE - nieuszkodzona skóra chroni"},
+            {q: "Instytucja rządowa HIV/AIDS?", a: "Krajowe Centrum ds. AIDS"},
+            {q: "Choroba brudnych rąk?", a: "WZW typu A (żółtaczka pokarmowa)"},
+            {q: "Co to mikotoksyny?", a: "Toksyny wytwarzane przez grzyby"},
+            {q: "Ile substancji rakotwórczych w dymie?", a: "Ok. 40"},
+            {q: "Który zasób jest odnawialny?", a: "Gorące źródła podziemne (energia geotermalna)"},
+            {q: "Czas badania oddechu?", a: "Do momentu absolutnej pewności (max 10 sek)"},
+            {q: "Uraz kręgosłupa - pierwsza czynność?", a: "Udrożnić drogi oddechowe i sprawdzić oddech"},
+            {q: "Kto potrzebuje więcej żelaza?", a: "KOBIETY (przez miesiączkę)"},
+            {q: "Otręby owsiane i cholesterol?", a: "OBNIŻAJĄ cholesterol LDL (błonnik rozpuszczalny)"},
+            {q: "Głębokość ucisku klatki w PPŻ?", a: "5-6 cm, ma KLUCZOWE znaczenie"},
+            {q: "Stosunek ucisków do oddechów?", a: "30:2"},
+            {q: "Częstotliwość ucisków?", a: "100-120 na minutę"},
+            {q: "Co to smog?", a: "Spaliny + mgła → choroby układu oddechowego"},
+            {q: "Insulina i glukoza?", a: "Insulina OBNIŻA glukozę we krwi"},
+            {q: "Niedożywienie u otyłych?", a: "Dużo kalorii, mało składników odżywczych"},
+            {q: "Różnica: probiotyki vs prebiotyki?", a: "PRO = bakterie, PRE = pokarm dla bakterii"},
+            {q: "PCK i prawo konfliktów?", a: "TAK - uczy międzynarodowego prawa humanitarnego"}
+        ];
+
+        let currentCard = 0;
+
+        function showCard() {
+            document.getElementById('flashcard-question').textContent = flashcards[currentCard].q;
+            document.getElementById('flashcard-answer').textContent = flashcards[currentCard].a;
+            document.getElementById('card-number').textContent = currentCard + 1;
+            document.getElementById('total-cards').textContent = flashcards.length;
+            document.querySelector('.flashcard').classList.remove('flipped');
+        }
+
+        function flipCard() {
+            document.querySelector('.flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            currentCard = (currentCard + 1) % flashcards.length;
+            showCard();
+        }
+
+        function previousCard() {
+            currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+            showCard();
+        }
+
+        // QUIZ
+        const quizData = [
+            {q: "MKCK chroni ofiary:", options: ["wypadków drogowych", "klęsk żywiołowych", "konfliktów zbrojnych"], correct: 2},
+            {q: "Hymn PCK nosi tytuł:", options: ["Pieśń o Czerwonym Krzyżu", "Nasz PCK", "Vive Internationale Croix-Rouge"], correct: 1},
+            {q: "Napoje izotoniczne:", options: ["mają taką samą osmolalność jak płyny ustrojowe", "mają wyższą osmolalność", "mają niższą osmolalność"], correct: 0},
+            {q: "Prekursor witaminy D3 w skórze:", options: ["kobalamina", "asparagina", "cholina", "cholesterol"], correct: 3},
+            {q: "Prowitamina A to:", options: ["cholekalcyferol", "tokoferol", "filochinon", "β-karoten"], correct: 3},
+            {q: "Probiotyki to:", options: ["składniki oporne na trawienie", "prebiotyki", "synbiotyki", "żywe mikroorganizmy"], correct: 3},
+            {q: "FAO to:", options: ["Organizacja ds. Wyżywienia i Rolnictwa", "Światowa Organizacja Zdrowia", "Federacja Towarzystw Żywieniowych", "ONZ"], correct: 0},
+            {q: "Główne alergeny u dzieci:", options: ["mleko, jajko, orzeszki", "cytrusy, kukurydza", "pszenica, gorczyca"], correct: 0},
+            {q: "Test HIV zalecany dla:", options: ["rodziców osób zakażonych", "osób zmieniających partnerów", "osób z Europy"], correct: 1},
+            {q: "Choroba brudnych rąk to WZW:", options: ["typu A", "typu B", "typu C"], correct: 0},
+            {q: "Mikotoksyny wytwarzają:", options: ["grzyby", "bakterie", "wirusy", "pasożyty"], correct: 0},
+            {q: "Substancji rakotwórczych w dymie:", options: ["ok. 10", "ok. 30", "ok. 40"], correct: 2},
+            {q: "Zasób odnawialny:", options: ["ropa naftowa", "skały budowlane", "gorące źródła podziemne", "rudy metali"], correct: 2},
+            {q: "Ćwiczenie aerobowe:", options: ["sprint", "jazda na rowerze", "podnoszenie ciężarów"], correct: 1},
+            {q: "Głębokość ucisku klatki w PPŻ:", options: ["ma drugorzędne znaczenie", "5-6 cm - kluczowe znaczenie"], correct: 1}
+        ];
+
+        let userAnswers = [];
+
+        function loadQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <div class="question-text">${index + 1}. ${item.q}</div>
+                    <div class="quiz-options">
+                        ${item.options.map((opt, i) => `
+                            <div class="quiz-option" data-question="${index}" data-answer="${i}" onclick="selectAnswer(${index}, ${i})">
+                                ${String.fromCharCode(65 + i)}. ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectAnswer(questionIndex, answerIndex) {
+            // Usuń poprzednie zaznaczenie
+            document.querySelectorAll(`[data-question="${questionIndex}"]`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Zaznacz nową odpowiedź
+            event.target.classList.add('selected');
+            userAnswers[questionIndex] = answerIndex;
+            
+            // Update progress
+            const progress = (Object.keys(userAnswers).length / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+            document.getElementById('quiz-progress').textContent = Math.round(progress) + '%';
+        }
+
+        function submitQuiz() {
+            let correct = 0;
+            quizData.forEach((item, index) => {
+                const options = document.querySelectorAll(`[data-question="${index}"]`);
+                options.forEach((opt, i) => {
+                    opt.style.pointerEvents = 'none';
+                    if (i === item.correct) {
+                        opt.classList.add('correct');
+                    } else if (userAnswers[index] === i) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                if (userAnswers[index] === item.correct) correct++;
+            });
+
+            const percentage = Math.round((correct / quizData.length) * 100);
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3>Twój wynik:</h3>
+                <div class="quiz-score">${correct} / ${quizData.length}</div>
+                <p style="font-size: 1.5em; margin: 15px 0;">${percentage}%</p>
+                <p>${percentage >= 80 ? '🎉 Świetna robota! Jesteś gotowy!' : percentage >= 60 ? '👍 Nieźle! Jeszcze raz przejrzyj fiszki.' : '📚 Powtórz materiał i spróbuj ponownie!'}</p>
+            `;
+            document.getElementById('submit-quiz').style.display = 'none';
+            document.getElementById('restart-quiz').style.display = 'inline-block';
+        }
+
+        function restartQuiz() {
+            userAnswers = [];
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('submit-quiz').style.display = 'inline-block';
+            document.getElementById('restart-quiz').style.display = 'none';
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz-progress').textContent = '0%';
+            loadQuiz();
+        }
+
+        // TABS
+        function showTab(tabName) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Initialize
+        showCard();
+        loadQuiz();
+    </script>
+</body>
+</html>
