@@ -13,10 +13,35 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             min-height: 100vh;
             padding: 20px;
+            color: #e0e0e0;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #333;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
         }
 
         .container {
@@ -25,12 +50,17 @@
         }
 
         header {
-            background: white;
+            background: rgba(30, 30, 30, 0.95);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             text-align: center;
             margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        body.light-mode header {
+            background: white;
         }
 
         h1 {
@@ -54,15 +84,22 @@
         .tab-btn {
             flex: 1;
             padding: 15px 25px;
-            background: white;
-            border: none;
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             font-size: 1.1em;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             min-width: 140px;
+            color: #e0e0e0;
+        }
+
+        body.light-mode .tab-btn {
+            background: white;
+            color: #333;
+            border: none;
         }
 
         .tab-btn:hover {
@@ -76,11 +113,16 @@
         }
 
         .content {
-            background: white;
+            background: rgba(30, 30, 30, 0.95);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        body.light-mode .content {
+            background: white;
         }
 
         .content.active {
@@ -185,12 +227,19 @@
 
         .quiz-option {
             padding: 15px 20px;
-            background: #f8f9fa;
-            border: 2px solid #e0e0e0;
+            background: rgba(50, 50, 50, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s;
             font-size: 1.1em;
+            color: #e0e0e0;
+        }
+
+        body.light-mode .quiz-option {
+            background: #f8f9fa;
+            border-color: #e0e0e0;
+            color: #333;
         }
 
         .quiz-option:hover {
@@ -219,10 +268,14 @@
         .quiz-result {
             margin-top: 30px;
             padding: 20px;
-            background: #f8f9fa;
+            background: rgba(50, 50, 50, 0.8);
             border-radius: 10px;
             text-align: center;
             font-size: 1.2em;
+        }
+
+        body.light-mode .quiz-result {
+            background: #f8f9fa;
         }
 
         .quiz-score {
@@ -238,18 +291,27 @@
         }
 
         .knowledge-section h2 {
-            color: #e74c3c;
+            color: #ff6b6b;
             margin-bottom: 15px;
             font-size: 1.8em;
-            border-bottom: 3px solid #e74c3c;
+            border-bottom: 3px solid #ff6b6b;
             padding-bottom: 10px;
         }
 
+        body.light-mode .knowledge-section h2 {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
         .knowledge-section h3 {
-            color: #3498db;
+            color: #4ecdc4;
             margin-top: 20px;
             margin-bottom: 10px;
             font-size: 1.3em;
+        }
+
+        body.light-mode .knowledge-section h3 {
+            color: #3498db;
         }
 
         .knowledge-section ul {
@@ -262,10 +324,16 @@
         }
 
         .highlight {
-            background: #fff3cd;
+            background: rgba(255, 193, 7, 0.3);
             padding: 2px 6px;
             border-radius: 3px;
             font-weight: bold;
+            color: #ffc107;
+        }
+
+        body.light-mode .highlight {
+            background: #fff3cd;
+            color: #856404;
         }
 
         .progress-bar {
@@ -314,6 +382,7 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
     <div class="container">
         <header>
             <h1>🏥 Olimpiada Zdrowia PCK</h1>
@@ -468,6 +537,303 @@
                     <li>Otręby owsiane obniżają cholesterol LDL (błonnik rozpuszczalny)</li>
                     <li>Obligatoryjne wzbogacanie: witaminy A i D do margaryny</li>
                     <li>Niedożywienie u otyłych = dużo kalorii, mało składników ("hidden hunger")</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>💊 WITAMINY I MINERAŁY - KOMPENDIUM</h2>
+                
+                <h3>🅰️ WITAMINY ROZPUSZCZALNE W TŁUSZCZACH (A, D, E, K)</h3>
+                
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Witamina A (retinol)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> wzrok (zwłaszcza widzenie nocne), zdrowa skóra, błony śluzowe, układ odpornościowy</li>
+                    <li><span class="highlight">Źródła:</span> wątroba, masło, żółtko jaja, tran</li>
+                    <li><span class="highlight">Prowitamina A (β-karoten):</span> marchew, dynia, słodkie ziemniaki, szpinak</li>
+                    <li><span class="highlight">Niedobór:</span> kurza ślepota, suchość rogówki (kseroftalamia), osłabiona odporność</li>
+                    <li><span class="highlight">Nadmiar:</span> żółta skóra, bóle głowy, uszkodzenie wątroby</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Witamina D (cholekalcyferol - D3, ergokalcyferol - D2)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> wchłanianie wapnia i fosforu, zdrowe kości i zęby, układ odpornościowy</li>
+                    <li><span class="highlight">Źródła:</span> tran, ryby tłuste (łosoś, makrela), jajka, wątróbka</li>
+                    <li><span class="highlight">Synteza:</span> cholesterol w skórze + promienie UV</li>
+                    <li><span class="highlight">Niedobór:</span> krzywica u dzieci, osteomalacja u dorosłych, osteoporoza</li>
+                    <li><span class="highlight">Wzbogacanie:</span> obligatoryjnie margaryna miękka (witaminy A i D)</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Witamina E (tokoferol)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> antyoksydant, chroni komórki przed uszkodzeniem, płodność</li>
+                    <li><span class="highlight">Źródła:</span> oleje roślinne, orzechy, nasiona, zielone warzywa liściaste</li>
+                    <li><span class="highlight">Niedobór:</span> rzadki, osłabienie mięśni, problemy neurologiczne</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Witamina K (filochinon - K1, menachinon - K2)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> krzepnięcie krwi, metabolizm kostny</li>
+                    <li><span class="highlight">Źródła:</span> zielone warzywa (szpinak, brokuły, jarmuż), wątroba</li>
+                    <li><span class="highlight">Niedobór:</span> zaburzenia krzepnięcia, krwawienia</li>
+                </ul>
+
+                <h3>💧 WITAMINY ROZPUSZCZALNE W WODZIE (B, C)</h3>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B1 (tiamina)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> metabolizm węglowodanów, układ nerwowy, serce</li>
+                    <li><span class="highlight">Źródła:</span> ziarna zbóż, nasiona roślin strączkowych, wieprzowina, drożdże</li>
+                    <li><span class="highlight">Niedobór:</span> beri-beri (zaburzenia neurologiczne i sercowe)</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B2 (ryboflawina)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> metabolizm energetyczny, zdrowa skóra, wzrok</li>
+                    <li><span class="highlight">Źródła:</span> mleko, jaja, wątroba, grzyby, zielone warzywa</li>
+                    <li><span class="highlight">Niedobór:</span> zapalenie języka, pęknięcia w kącikach ust</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B3 (niacyna, PP)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> metabolizm energetyczny, układ nerwowy, skóra</li>
+                    <li><span class="highlight">Źródła:</span> mięso, ryby, ziarna zbóż, orzechy</li>
+                    <li><span class="highlight">Niedobór:</span> pelagra (3D: dermatitis, diarrhea, dementia)</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B5 (kwas pantotenowy)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> synteza koenzym A, metabolizm, hormony</li>
+                    <li><span class="highlight">Źródła:</span> wszędzie (stąd nazwa - "pantos" = wszędzie), mięso, jaja</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B6 (pirydoksyna)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> metabolizm białek, tworzenie hemoglobiny, układ nerwowy</li>
+                    <li><span class="highlight">Źródła:</span> mięso, ryby, ziemniaki, banany</li>
+                    <li><span class="highlight">Niedobór:</span> niedokrwistość, zaburzenia neurologiczne</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B7 (biotyna, witamina H)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> metabolizm, zdrowe włosy i paznokcie</li>
+                    <li><span class="highlight">Źródła:</span> jaja (gotowane!), wątroba, orzechy, nasiona</li>
+                    <li><span class="highlight">Uwaga:</span> surowe białko jaja wiąże biotynę (awidyna)</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B9 (kwas foliowy, folacyna)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> synteza DNA, podział komórek, rozwój płodu</li>
+                    <li><span class="highlight">Źródła:</span> zielone warzywa liściaste, rośliny strączkowe, wątroba</li>
+                    <li><span class="highlight">Niedobór:</span> niedokrwistość megaloblastyczna, wady cewy nerwowej u płodu</li>
+                    <li><span class="highlight">WAŻNE:</span> suplementacja u kobiet w ciąży!</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina B12 (kobalamina)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> tworzenie krwinek czerwonych, układ nerwowy, synteza DNA</li>
+                    <li><span class="highlight">Źródła:</span> tylko produkty zwierzęce (mięso, ryby, jaja, mleko)</li>
+                    <li><span class="highlight">Niedobór:</span> niedokrwistość złośliwa, uszkodzenie nerwów</li>
+                    <li><span class="highlight">UWAGA:</span> weganie muszą suplementować!</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Witamina C (kwas askorbinowy)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> antyoksydant, synteza kolagenu, układ odpornościowy, wchłanianie żelaza</li>
+                    <li><span class="highlight">Źródła:</span> cytrusy, papryka, porzeczki, truskawki, brokuły</li>
+                    <li><span class="highlight">Niedobór:</span> szkorbut (krwawienie dziąseł, wypadanie zębów)</li>
+                    <li><span class="highlight">UWAGA:</span> wrażliwa na wysoką temperaturę!</li>
+                </ul>
+
+                <h3>⚡ MAKROELEMENTY</h3>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Wapń (Ca)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> kości i zęby (99%), krzepnięcie krwi, kurczliwość mięśni</li>
+                    <li><span class="highlight">Źródła:</span> mleko i przetwory, zielone warzywa, ryby z ośćmi</li>
+                    <li><span class="highlight">Niedobór:</span> osteoporoza, krzywica, tetania</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Fosfor (P)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> kości i zęby, ATP (energia), DNA/RNA</li>
+                    <li><span class="highlight">Źródła:</span> mięso, ryby, nabiał, nasiona</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Magnez (Mg)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> kości, mięśnie, układ nerwowy, ponad 300 enzymów</li>
+                    <li><span class="highlight">Źródła:</span> orzechy, nasiona, pełne ziarna, zielone warzywa</li>
+                    <li><span class="highlight">Niedobór:</span> skurcze mięśni, osłabienie</li>
+                </ul>
+
+                <h4 style="color: #ff6b6b; margin-top: 15px;">Sód (Na) i Potas (K)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> równowaga wodna, ciśnienie krwi, przewodzenie nerwowe</li>
+                    <li><span class="highlight">Sód:</span> sól kuchenna (nadmiar → nadciśnienie)</li>
+                    <li><span class="highlight">Potas:</span> banany, ziemniaki, suszone owoce</li>
+                </ul>
+
+                <h3>🔬 MIKROELEMENTY</h3>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Żelazo (Fe)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> hemoglobina (transport tlenu), mioglobina</li>
+                    <li><span class="highlight">Źródła:</span> czerwone mięso, wątróbka, rośliny strączkowe, szpinak</li>
+                    <li><span class="highlight">Wchłanianie:</span> lepsze z mięsa (hemowe), witamina C pomaga</li>
+                    <li><span class="highlight">Niedobór:</span> niedokrwistość (kobiety potrzebują WIĘCEJ!)</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Jod (I)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> hormony tarczycy (T3, T4), metabolizm</li>
+                    <li><span class="highlight">Źródła:</span> sól jodowana, ryby morskie, owoce morza</li>
+                    <li><span class="highlight">Niedobór:</span> wole (powiększenie tarczycy), kretynizm u dzieci</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Cynk (Zn)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> ponad 200 enzymów, odporność, gojenie ran, smak</li>
+                    <li><span class="highlight">Źródła:</span> mięso, owoce morza (ostrygi!), nasiona</li>
+                    <li><span class="highlight">Niedobór:</span> osłabiona odporność, opóźniony wzrost</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Selen (Se)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> antyoksydant, tarczyca, odporność</li>
+                    <li><span class="highlight">Źródła:</span> orzechy brazylijskie, ryby, mięso</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Miedź (Cu)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> tworzenie hemoglobiny, enzymy, tkanka łączna</li>
+                    <li><span class="highlight">Źródła:</span> owoce morza, orzechy, nasiona, wątroba</li>
+                </ul>
+
+                <h4 style="color: #4ecdc4; margin-top: 15px;">Fluor (F)</h4>
+                <ul>
+                    <li><span class="highlight">Funkcje:</span> ochrona szkliwa zębów przed próchnicą</li>
+                    <li><span class="highlight">Źródła:</span> fluorowana woda, herbata, ryby</li>
+                </ul>
+            </div>
+
+            <div class="knowledge-section">
+                <h2>📚 DODATKOWA WIEDZA Z OLIMPIAD</h2>
+
+                <h3>🧬 Choroby cywilizacyjne</h3>
+                <ul>
+                    <li><span class="highlight">Miażdżyca:</span> złogi cholesterolu w tętnicach → zawał, udar</li>
+                    <li><span class="highlight">Cukrzyca typu 1:</span> autoimmunologiczna, brak insuliny</li>
+                    <li><span class="highlight">Cukrzyca typu 2:</span> insulinooporność, związana z otyłością</li>
+                    <li><span class="highlight">Nadciśnienie:</span> ciśnienie ≥140/90 mmHg, "cichy zabójca"</li>
+                    <li><span class="highlight">Otyłość:</span> BMI ≥30, u dzieci - siatki centylowe</li>
+                </ul>
+
+                <h3>🏥 Dawstwo krwi i organów</h3>
+                <ul>
+                    <li><span class="highlight">Grupy krwi:</span> A, B, AB (biorcy uniwersalni), 0 (dawcy uniwersalni)</li>
+                    <li><span class="highlight">Rh:</span> Rh+ może dawać Rh+, Rh- może dawać wszystkim</li>
+                    <li><span class="highlight">Dawstwo pełnej krwi:</span> mężczyźni - co 8 tyg, kobiety - co 12 tyg</li>
+                    <li><span class="highlight">Dawstwo szpiku:</span> ratuje życie przy białaczkach</li>
+                    <li><span class="highlight">Transplantacja:</span> zgoda za życia lub brak sprzeciwu (Polska)</li>
+                </ul>
+
+                <h3>💉 Szczepienia</h3>
+                <ul>
+                    <li><span class="highlight">Obowiązkowe w Polsce:</span> WZW B, gruźlica (BCG), błonica, tężec, krztusiec, polio, Hib, odra, świnka, różyczka</li>
+                    <li><span class="highlight">Zalecane:</span> HPV (rak szyjki macicy), pneumokoki, meningokoki, grypa</li>
+                    <li><span class="highlight">Odporność zbiorowiskowa:</span> >95% wyszczepienia = ochrona populacji</li>
+                </ul>
+
+                <h3>🧠 Zdrowie psychiczne</h3>
+                <ul>
+                    <li><span class="highlight">Depresja:</span> nie to samo co smutek, wymaga leczenia</li>
+                    <li><span class="highlight">Lęki:</span> zaburzenia lękowe, napady paniki</li>
+                    <li><span class="highlight">Uzależnienia:</span> alkohol, narkotyki, hazard, internet</li>
+                    <li><span class="highlight">Pomoc:</span> 116 123 (telefon zaufania), psycholog, psychiatra</li>
+                </ul>
+
+                <h3>🚭 Substancje psychoaktywne</h3>
+                <ul>
+                    <li><span class="highlight">Nikotyna:</span> uzależnienie, >40 substancji rakotwórczych w dymie</li>
+                    <li><span class="highlight">Alkohol:</span> uszkodzenie wątroby (marskość), mózgu, płodów (FAS)</li>
+                    <li><span class="highlight">Marihuana:</span> THC, wpływ na pamięć i koncentrację</li>
+                    <li><span class="highlight">Dopalacze:</span> syntetyczne, często śmiertelne</li>
+                </ul>
+
+                <h3>🦷 Higiena jamy ustnej</h3>
+                <ul>
+                    <li><span class="highlight">Mycie zębów:</span> 2x dziennie, 2-3 minuty</li>
+                    <li><span class="highlight">Fluor:</span> wzmacnia szkliwo, zapobiega próchnicy</li>
+                    <li><span class="highlight">Próchnica:</span> bakterie + cukry → kwasy → niszczenie szkliwa</li>
+                    <li><span class="highlight">Dentysta:</span> kontrola co 6 miesięcy</li>
+                </ul>
+
+                <h3>🏋️ Aktywność fizyczna - WHO</h3>
+                <ul>
+                    <li><span class="highlight">Dzieci i młodzież (5-17 lat):</span> 60 min dziennie umiarkowanej/intensywnej</li>
+                    <li><span class="highlight">Dorośli (18-64):</span> 150 min umiarkowanej lub 75 min intensywnej tygodniowo</li>
+                    <li><span class="highlight">Korzyści:</span> zdrowe serce, kości, kontrola wagi, zdrowie psychiczne</li>
+                </ul>
+
+                <h3>🍽️ Piramida żywieniowa</h3>
+                <ul>
+                    <li><span class="highlight">Podstawa:</span> warzywa i owoce (5 porcji dziennie)</li>
+                    <li><span class="highlight">II poziom:</span> pełnoziarniste produkty zbożowe</li>
+                    <li><span class="highlight">III poziom:</span> mleko i przetwory, ryby, chude mięso, rośliny strączkowe</li>
+                    <li><span class="highlight">Szczyt:</span> tłuszcze (oleje!), słodycze - ograniczyć</li>
+                </ul>
+
+                <h3>🌡️ Choroby zakaźne - najważniejsze</h3>
+                <ul>
+                    <li><span class="highlight">Grypa:</span> wirus influenzy, powikłania u osób starszych</li>
+                    <li><span class="highlight">COVID-19:</span> SARS-CoV-2, pandemia 2020+</li>
+                    <li><span class="highlight">Gruźlica:</span> prątki, leczenie >6 miesięcy</li>
+                    <li><span class="highlight">Salmonelloza:</span> zatrucie pokarmowe, jaja, mięso</li>
+                    <li><span class="highlight">Borelioza:</span> kleszcze, charakterystyczny rumień</li>
+                    <li><span class="highlight">Kleszczowe zapalenie mózgu:</span> szczepienie zalecane</li>
+                </ul>
+
+                <h3>🩺 Badania profilaktyczne</h3>
+                <ul>
+                    <li><span class="highlight">Morfologia:</span> poziom krwinek, hemoglobina, płytki</li>
+                    <li><span class="highlight">Lipidogram:</span> cholesterol (LDL, HDL), trójglicerydy</li>
+                    <li><span class="highlight">Glukoza:</span> cukrzyca (norma: 70-99 mg/dl na czczo)</li>
+                    <li><span class="highlight">TSH:</span> tarczyca</li>
+                    <li><span class="highlight">Mammografia:</span> kobiety >50 r.ż., co 2 lata</li>
+                    <li><span class="highlight">Cytologia:</span> kobiety, rak szyjki macicy</li>
+                    <li><span class="highlight">Kolonoskopia:</span> >50 r.ż., rak jelita grubego</li>
+                </ul>
+
+                <h3>⚕️ Prawa Pacjenta i Rzecznik Praw Pacjenta (RPP)</h3>
+                <ul>
+                    <li><span class="highlight">Prawo do świadczeń:</span> każdy ubezpieczony ma prawo do opieki zdrowotnej NFZ</li>
+                    <li><span class="highlight">Prawo do informacji:</span> o stanie zdrowia, rozpoznaniu, proponowanym leczeniu</li>
+                    <li><span class="highlight">Zgoda na leczenie:</span> świadoma zgoda (informed consent)</li>
+                    <li><span class="highlight">Prawo do odmowy:</span> można odmówić leczenia (z wyjątkami)</li>
+                    <li><span class="highlight">Tajemnica lekarska:</span> ochrona danych medycznych</li>
+                    <li><span class="highlight">Dostęp do dokumentacji:</span> prawo do kopii dokumentacji medycznej</li>
+                    <li><span class="highlight">Czas oczekiwania:</span> limity czasu na świadczenia w kolejkach NFZ</li>
+                    <li><span class="highlight">Skargi:</span> do RPP w ciągu 30 dni od zdarzenia</li>
+                </ul>
+
+                <h3>🏛️ System ochrony zdrowia w Polsce</h3>
+                <ul>
+                    <li><span class="highlight">NFZ:</span> Narodowy Fundusz Zdrowia - finansowanie świadczeń (składka 9%)</li>
+                    <li><span class="highlight">POZ:</span> Podstawowa Opieka Zdrowotna - pierwszy kontakt (lekarz rodzinny)</li>
+                    <li><span class="highlight">AOS:</span> Ambulatoryjna Opieka Specjalistyczna - specjaliści</li>
+                    <li><span class="highlight">Leczenie szpitalne:</span> hospitalizacja, zabiegi operacyjne</li>
+                    <li><span class="highlight">Ratownictwo medyczne:</span> 112/999, transport karetką</li>
+                    <li><span class="highlight">Refundacja leków:</span> 100%, 50%, 30% - w zależności od choroby</li>
+                </ul>
+
+                <h3>🧪 Testy diagnostyczne</h3>
+                <ul>
+                    <li><span class="highlight">RTG:</span> promienie X, kości, płuca</li>
+                    <li><span class="highlight">USG:</span> ultradźwięki, ciąża, jama brzuszna</li>
+                    <li><span class="highlight">CT:</span> tomografia komputerowa, przekroje ciała</li>
+                    <li><span class="highlight">MRI:</span> rezonans magnetyczny, tkanki miękkie, mózg</li>
+                    <li><span class="highlight">EKG:</span> elektrokardiogram, praca serca</li>
+                    <li><span class="highlight">Endoskopia:</span> wziernikowanie, np. gastroskopia, kolonoskopia</li>
                 </ul>
             </div>
         </div>
@@ -636,6 +1002,17 @@
             });
             document.getElementById(tabName).classList.add('active');
             event.target.classList.add('active');
+        }
+
+        // THEME TOGGLE
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
         }
 
         // Initialize
